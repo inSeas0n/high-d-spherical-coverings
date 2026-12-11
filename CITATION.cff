@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these exact rational spherical covering certificates, coordinate arrays, or the standalone Degree-1 Ray-Shooting verifier, please cite this archival dataset. Data, coordinates, and certificates are dedicated to the public domain under CC0-1.0; verification code is licensed under MIT."
+type: dataset
+title: "Eighty-Six Exact-Verified Spherical Coverings of S^3, S^4, and S^5 with Degree-1 Ray-Shooting Rational Certificates"
+version: "1.0.0"
+date-released: "2026-12-11"
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/inSeas0n/high-d-spherical-coverings"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    website: "https://jordanendres.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - spherical-coverings
+  - covering-radius
+  - discrete-geometry
+  - polar-polytope
+  - rational-verification
+  - degree-1-ray-shooting
+  - sphere-covering

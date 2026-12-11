@@ -1,0 +1,35 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "high-d-spherical-coverings",
+  "description": "86 exact 0-drift Degree-1 Ray-Shooting certified higher-dimensional spherical coverings (12,385 oriented simplices across S^3, S^4, and S^5) with exact rational JSON certificates, float64 .npy coordinates, and a zero-dependency stdlib Python 3 verifier.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-11",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/high-d-spherical-coverings",
+  "url": "https://jordanendres.com",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "spherical-coverings",
+    "covering-radius",
+    "discrete-geometry",
+    "polar-polytope",
+    "rational-verification",
+    "degree-1-ray-shooting"
+  ]
+}

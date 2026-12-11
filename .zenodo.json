@@ -1,0 +1,34 @@
+{
+  "title": "Eighty-Six Exact-Verified Spherical Coverings of S^3, S^4, and S^5 with Degree-1 Ray-Shooting Rational Certificates",
+  "description": "Archival v1.0.0 public-domain (CC0-1.0) dataset of 86 exact 0-drift Degree-1 Ray-Shooting certified higher-dimensional spherical coverings spanning 12,385 oriented simplices across S^3 (D = 4, 39 coverings for N = 5..40, 48, 60, 64; 4,053 simplices), S^4 (D = 5, 28 coverings for N = 6..32, 40; 4,272 simplices), and S^5 (D = 6, 19 coverings for N = 7..24, 32; 4,060 simplices). Each covering includes both float64 unit-sphere coordinates (.npy) and a self-contained exact integer/rational polar-polytope witness certificate (.json) verified with zero external dependencies (pure Python 3 stdlib fractions/math/json/hashlib) by verify_coverings.py, checking exact Bareiss linear solves, global polar convexity, closed oriented manifold ridge incidence, dual-graph connectivity, exact topological Degree-1 Ray-Shooting (ruling out 2-sheet/4-sheet branched covers), 0-drift cos^2(rho) and Vol(conv(U))^2 rational bounds, pure-Fraction Taylor degree bounds, .npy-to-Q_int parity, 14 built-in negative tamper controls, and LF-normalized SHA256SUMS.txt integrity. Data, coordinates, and certificates are dedicated to the public domain under CC0-1.0; verification software is MIT-licensed.",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "CC0-1.0",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "spherical coverings",
+    "covering radius",
+    "discrete geometry",
+    "polar polytope",
+    "exact rational verification",
+    "degree-1 ray shooting",
+    "higher-dimensional spheres"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/high-d-spherical-coverings",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

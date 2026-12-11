@@ -1,0 +1,100 @@
+name: Verify High-D Spherical Coverings
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check git whitespace, LF line endings, and POSIX executable bit
+        run: |
+          git diff --check
+          test -x verify_coverings.py
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          crlf = []
+          for rel in tracked:
+              if rel.endswith(".npy"):
+                  continue
+              if b"\r" in Path(rel).read_bytes():
+                  crlf.append(rel)
+          if crlf:
+              raise SystemExit(f"CRLF detected in tracked text files: {crlf}")
+          print(f"LF check passed across {len(tracked)} tracked files.")
+          PY
+      - name: Bare stdlib Python 3 verification (86/86 coverings, 12,385 simplices, 14 negative controls, SHA256SUMS)
+        run: |
+          python3 verify_coverings.py --check-sha256
+      - name: External negative-tamper check tests (corrupt/tampered certificates and arrays must fail nonzero)
+        run: |
+          python3 - <<'PY'
+          import json
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+
+          verifier = Path("verify_coverings.py").resolve()
+          src_cert = Path("certs/cov4_N5_cert.json").resolve()
+          src_npy = Path("coords/cov4_N5.npy").resolve()
+
+          with tempfile.TemporaryDirectory() as td:
+              tmp = Path(td)
+
+              # 1. Tampered exact rational numerator must fail nonzero
+              tampered_cert = tmp / "tampered_cos2.json"
+              cert_data = json.loads(src_cert.read_text(encoding="utf-8"))
+              cert_data["cos2_lb_num"] = str(int(cert_data["cos2_lb_num"]) + 1)
+              tampered_cert.write_text(json.dumps(cert_data), encoding="utf-8", newline="\n")
+              r1 = subprocess.run([sys.executable, str(verifier), "--cert", str(tampered_cert)], capture_output=True, text=True)
+              assert r1.returncode != 0, f"Expected nonzero exit for tampered cos2_lb_num, got 0: {r1.stdout}"
+
+              # 2. Tampered .npy coordinate payload must fail nonzero
+              tampered_npy = tmp / "tampered_coords.npy"
+              raw = bytearray(src_npy.read_bytes())
+              raw[-1] ^= 0x40
+              tampered_npy.write_bytes(bytes(raw))
+              r2 = subprocess.run(
+                  [sys.executable, str(verifier), "--cert", str(src_cert), "--npy", str(tampered_npy)],
+                  capture_output=True,
+                  text=True,
+              )
+              assert r2.returncode != 0, f"Expected nonzero exit for tampered .npy, got 0: {r2.stdout}"
+
+              # 3. Corrupted JSON syntax must fail nonzero
+              corrupt_cert = tmp / "corrupt.json"
+              corrupt_cert.write_text("{not valid json", encoding="utf-8", newline="\n")
+              r3 = subprocess.run([sys.executable, str(verifier), "--cert", str(corrupt_cert)], capture_output=True, text=True)
+              assert r3.returncode != 0, f"Expected nonzero exit for corrupt JSON, got 0: {r3.stdout}"
+
+              # 4. Tampered SHA256SUMS.txt manifest in a temp root must fail nonzero
+              mini = tmp / "mini"
+              mini.mkdir()
+              shutil.copy2(Path("SHA256SUMS.txt"), mini / "SHA256SUMS.txt")
+              r4 = subprocess.run(
+                  [sys.executable, str(verifier), "--root", str(mini), "--check-sha256"],
+                  capture_output=True,
+                  text=True,
+              )
+              assert r4.returncode != 0, f"Expected nonzero exit for incomplete bundle SHA256 check, got 0: {r4.stdout}"
+
+          print("All 4 external negative-tamper CLI checks failed nonzero as required.")
+          PY
+      - name: Lint verify_coverings.py with ruff (including EXE001 +x check)
+        run: |
+          python3 -m pip install --upgrade pip ruff
+          ruff check verify_coverings.py
+          ruff check --select EXE001 verify_coverings.py
