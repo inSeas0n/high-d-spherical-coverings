@@ -1,4 +1,12 @@
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="Higher-Dimensional Spherical Coverings (v1.0.0: 86 exact 0-drift Degree-1 certified coverings spanning 12,385 simplices across S^3, S^4, and S^5)" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
   <a href="https://github.com/inSeas0n/high-d-spherical-coverings/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/inSeas0n/high-d-spherical-coverings?style=flat-square&color=e5a000&label=Release" alt="Release v1.0.0"></a>
   <a href="https://doi.org/10.5281/zenodo.25108994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25108994.svg" alt="DOI 10.5281/zenodo.25108994"></a>
   <a href="https://doi.org/10.5281/zenodo.25108993"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25108993-5c6370?style=flat-square" alt="Concept DOI 10.5281/zenodo.25108993"></a>
@@ -20,6 +28,14 @@
 
 **Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), [ORCID `0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), `jdendres93@gmail.com`)<br>
 **Release:** [`v1.0.0`](https://github.com/inSeas0n/high-d-spherical-coverings/releases/tag/v1.0.0) (December 11, 2026) · **Version `v1.0.0` DOI:** [`10.5281/zenodo.25108994`](https://doi.org/10.5281/zenodo.25108994) *(Concept: [`10.5281/zenodo.25108993`](https://doi.org/10.5281/zenodo.25108993))* · **Licenses:** [`CC0-1.0`](LICENSE-DATA-CC0) (data, coordinates, certificates) / [`MIT`](LICENSE) (verification code; see also [`LICENSE-MIT`](LICENSE-MIT))
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/coverings-chart-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/coverings-chart-light.svg">
+    <img alt="Certified covering radius upper bounds across 86 exact Degree-1 spherical coverings on S^3, S^4, and S^5 spanning 12,385 oriented simplices" src="assets/coverings-chart-light.svg" width="100%">
+  </picture>
+</p>
 
 ---
 
@@ -69,6 +85,7 @@ python3 verify_coverings.py --cert certs/cov4_N24_cert.json --npy coords/cov4_N2
 
 ## Archive Layout
 
+- `assets/` — Dual-theme Camo-safe hero and certified covering-curve SVGs.
 - `verify_coverings.py` — Standalone MIT-licensed zero-dependency exact Degree-1 Ray-Shooting verifier (`--check-sha256` + 14 built-in negative tamper controls).
 - `high_d_covering_table.json` — Machine-readable catalog of all 86 certified coverings with exact rational numerators/denominators, facet counts, and SHA-256 digests.
 - `certs/` — 86 self-contained `high_d_covering_cert_v1` exact integer/rational JSON certificates (`cov4_N*.json`, `cov5_N*.json`, `cov6_N*.json`).
