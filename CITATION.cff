@@ -4,6 +4,14 @@ type: dataset
 title: "Eighty-Six Exact-Verified Spherical Coverings of S^3, S^4, and S^5 with Degree-1 Ray-Shooting Rational Certificates"
 version: "1.0.0"
 date-released: "2026-12-11"
+doi: "10.5281/zenodo.25108994"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25108994"
+    description: "Zenodo archival DOI for v1.0.0 release"
+  - type: doi
+    value: "10.5281/zenodo.25108993"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - MIT
   - CC0-1.0

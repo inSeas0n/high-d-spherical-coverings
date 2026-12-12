@@ -1,4 +1,10 @@
 <p align="center">
+  <a href="https://github.com/inSeas0n/high-d-spherical-coverings/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/inSeas0n/high-d-spherical-coverings?style=flat-square&color=e5a000&label=Release" alt="Release v1.0.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25108994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25108994.svg" alt="DOI 10.5281/zenodo.25108994"></a>
+  <a href="https://doi.org/10.5281/zenodo.25108993"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25108993-5c6370?style=flat-square" alt="Concept DOI 10.5281/zenodo.25108993"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/inSeas0n/high-d-spherical-coverings/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/high-d-spherical-coverings/ci.yml?branch=main&style=flat-square&label=CI" alt="Verify High-D Spherical Coverings CI"></a>
   <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
   <a href="https://jordanendres.com"><img src="https://img.shields.io/badge/Research_Site-jordanendres.com-7472fe?style=flat-square" alt="jordanendres.com"></a>
@@ -13,7 +19,7 @@
 # Higher-Dimensional Spherical Coverings ($S^3$, $S^4$, $S^5$)
 
 **Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), [ORCID `0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), `jdendres93@gmail.com`)<br>
-**Version:** `v1.0.0` (December 11, 2026) · **Licenses:** [`CC0-1.0`](LICENSE-DATA-CC0) (data, coordinates, certificates) / [`MIT`](LICENSE) (verification code; see also [`LICENSE-MIT`](LICENSE-MIT))
+**Release:** [`v1.0.0`](https://github.com/inSeas0n/high-d-spherical-coverings/releases/tag/v1.0.0) (December 11, 2026) · **Version `v1.0.0` DOI:** [`10.5281/zenodo.25108994`](https://doi.org/10.5281/zenodo.25108994) *(Concept: [`10.5281/zenodo.25108993`](https://doi.org/10.5281/zenodo.25108993))* · **Licenses:** [`CC0-1.0`](LICENSE-DATA-CC0) (data, coordinates, certificates) / [`MIT`](LICENSE) (verification code; see also [`LICENSE-MIT`](LICENSE-MIT))
 
 ---
 
@@ -186,6 +192,27 @@ python3 verify_coverings.py --cert certs/cov4_N24_cert.json --npy coords/cov4_N2
 </details>
 
 ---
+
+## Citation & Archival Identifiers
+
+If you use these exact rational spherical covering certificates, `.npy` coordinate arrays, or `verify_coverings.py`, please cite this archival dataset (machine-readable metadata in [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json)):
+
+- **Zenodo `v1.0.0` Version DOI:** [`10.5281/zenodo.25108994`](https://doi.org/10.5281/zenodo.25108994)
+- **Zenodo Concept DOI (all versions / latest):** [`10.5281/zenodo.25108993`](https://doi.org/10.5281/zenodo.25108993)
+- **GitHub Archival Release:** [`v1.0.0`](https://github.com/inSeas0n/high-d-spherical-coverings/releases/tag/v1.0.0)
+
+```bibtex
+@dataset{endres2026highdsphericalcoverings,
+  author       = {Endres, Jordan D.},
+  title        = {{Eighty-Six Exact-Verified Spherical Coverings of S^3, S^4, and S^5 with Degree-1 Ray-Shooting Rational Certificates}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25108994},
+  url          = {https://doi.org/10.5281/zenodo.25108994}
+}
+```
 
 ## Licensing & Attribution
 
