@@ -26,7 +26,7 @@ jobs:
           tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
           crlf = []
           for rel in tracked:
-              if rel.endswith(".npy"):
+              if rel.endswith((".npy", ".pdf", ".png", ".jpg")):
                   continue
               if b"\r" in Path(rel).read_bytes():
                   crlf.append(rel)
