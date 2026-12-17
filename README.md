@@ -54,6 +54,7 @@ python3 verify_coverings.py --cert certs/cov4_N24_cert.json --npy coords/cov4_N2
 
 ## Deep-Dive Documentation
 
+- **[7-Page `CC-BY-4.0` Preprint PDF](https://jordanendres.com/papers/high-d-spherical-coverings.pdf)** ([`paper/main.tex`](paper/main.tex)) — Full v1.0.0 monograph covering exact Bareiss polar polytopes, Degree-1 Ray-Shooting & 86 certs.
 - **[`docs/RECORDS.md`](docs/RECORDS.md)** — Complete 86-record catalog across $`S^3`$ (`39`), $`S^4`$ (`28`), and $`S^5`$ (`19`) with exact `cos(rho)` lower bounds, degree upper bounds, and direct certificate/coordinate links.
 - **[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)** — Full 6-step exact Bareiss/polar-polytope & Degree-1 Ray-Shooting proof guarantee, 14-case negative tamper suite, and archive layout.
 - **[`llms.txt`](llms.txt) & [`AGENTS.md`](AGENTS.md)** — Machine discovery card (epistemic tiers, DOIs, key paths) and agent verification invariants.
@@ -89,4 +90,4 @@ python3 verify_coverings.py --cert certs/cov4_N24_cert.json --npy coords/cov4_N2
 
 *AI Assistance Disclosure: Computational search, certificate engineering, and exact verification tooling are developed with AI assistance (**Gemini 4 Neon xHigh**); all mathematical statements, 86 exact rational certificates, and empirical verification results are independently machine-verified and human-reviewed.*
 
-*Affiliation Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.*
+*Affiliation Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.*
